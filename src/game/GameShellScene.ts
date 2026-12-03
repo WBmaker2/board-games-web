@@ -80,10 +80,10 @@ export class GameShellScene extends Phaser.Scene {
 
   create(): void {
     this.drawBackground();
-    this.titleText = this.add.text(this.scale.width / 2, 18, 'BOARD GAMES', { fontSize: '34px', color: '#A78BFA', fontFamily: 'Jua, sans-serif', fontStyle: 'bold' }).setOrigin(0.5, 0);
-    this.statusText = this.add.text(this.scale.width / 2, 60, '', { fontSize: '16px', color: '#E2E8F0', fontFamily: 'Noto Sans KR, sans-serif', fontStyle: '600' }).setOrigin(0.5, 0);
-    this.scoreText = this.add.text(this.scale.width / 2, 86, '', { fontSize: '13px', color: '#94A3B8', fontFamily: 'Noto Sans KR, sans-serif' }).setOrigin(0.5, 0);
-    this.helpText = this.add.text(this.scale.width / 2, 108, '', { fontSize: '12px', color: '#94A3B8', fontFamily: 'Noto Sans KR, sans-serif', align: 'center', wordWrap: { width: this.scale.width * 0.8 } }).setOrigin(0.5, 0);
+    this.titleText = this.add.text(this.scale.width / 2, 8, 'BOARD GAMES', { fontSize: '28px', color: '#A78BFA', fontFamily: 'Jua, sans-serif', fontStyle: 'bold' }).setOrigin(0.5, 0);
+    this.statusText = this.add.text(this.scale.width / 2, 58, '', { fontSize: '15px', color: '#E2E8F0', fontFamily: 'Noto Sans KR, sans-serif', fontStyle: '600' }).setOrigin(0.5, 0);
+    this.scoreText = this.add.text(this.scale.width / 2, 84, '', { fontSize: '12px', color: '#94A3B8', fontFamily: 'Noto Sans KR, sans-serif' }).setOrigin(0.5, 0);
+    this.helpText = this.add.text(this.scale.width / 2, 106, '', { fontSize: '12px', color: '#94A3B8', fontFamily: 'Noto Sans KR, sans-serif', align: 'center', wordWrap: { width: this.scale.width * 0.8 } }).setOrigin(0.5, 0);
 
     this.menuContainer = this.add.container(0, 0);
     this.gameContainer = this.add.container(0, 0);
@@ -99,14 +99,14 @@ export class GameShellScene extends Phaser.Scene {
   private buildMenu(): void {
     const cx = this.scale.width / 2;
     let y = 80;
-    const subtitle = this.add.text(cx, 56, 'Tic-Tac-Toe  ·  Connect Four  ·  Reversi', { fontSize: '14px', color: '#94A3B8', fontFamily: 'Noto Sans KR, sans-serif' }).setOrigin(0.5, 0);
+    const subtitle = this.add.text(cx, 44, 'Tic-Tac-Toe  ·  Connect Four  ·  Reversi', { fontSize: '12px', color: '#94A3B8', fontFamily: 'Noto Sans KR, sans-serif' }).setOrigin(0.5, 0);
     this.menuContainer.add(subtitle);
     const mkSection = (label: string, yy: number) => {
       const t = this.add.text(cx, yy, label, { fontSize: '16px', color: '#90a0c0', fontStyle: 'bold' }).setOrigin(0.5, 0);
       this.menuContainer.add(t);
     };
 
-    mkSection('게임 선택', y); y += 48;
+    mkSection('게임 선택', y); y += 56;
     const games: GameType[] = ['tictactoe', 'connect4', 'reversi'];
     this.gameBtns = games.map((g, i) => {
       const btn = this.makeButton(cx - 120 + i * 120, y, 110, 44, GAME_LABEL[g], () => { this.selectedGame = g; this.refreshMenu(); });
@@ -115,7 +115,7 @@ export class GameShellScene extends Phaser.Scene {
     });
     y += 72;
 
-    mkSection('모드 선택', y); y += 48;
+    mkSection('모드 선택', y); y += 56;
     const modes: Mode[] = ['1P', '2P'];
     this.modeBtns = modes.map((m, i) => {
       const label = m === '1P' ? '1인 vs AI' : '2인 로컬';
@@ -125,7 +125,7 @@ export class GameShellScene extends Phaser.Scene {
     });
     y += 72;
 
-    mkSection('난이도', y); y += 48;
+    mkSection('난이도', y); y += 56;
     const diffs: Array<'easy' | 'normal' | 'hard'> = ['easy', 'normal', 'hard'];
     const diffLabels = { easy: '쉬움', normal: '보통', hard: '어려움' };
     this.diffBtns = diffs.map((d, i) => {
@@ -155,7 +155,7 @@ export class GameShellScene extends Phaser.Scene {
     // glow (hidden by default)
     const glow = this.add.graphics();
     glow.fillStyle(color, 0.35);
-    glow.fillRoundedRect(-w / 2 - 6, -h / 2 - 6, w + 12, h + 12, r + 6);
+    glow.fillRoundedRect(-w / 2 - 3, -h / 2 - 3, w + 6, h + 6, r + 3);
     glow.setVisible(false);
     // base
     const base = this.add.graphics();
@@ -273,7 +273,7 @@ export class GameShellScene extends Phaser.Scene {
     const boardH = rows * cellSize;
     const originX = (this.scale.width - boardW) / 2;
     let originY = (this.scale.height - boardH) / 2 + 40;
-    if (originY < 160) originY = 160;
+    if (originY < 170) originY = 170;
     return { rows, cols, cellSize, originX, originY };
   }
 
