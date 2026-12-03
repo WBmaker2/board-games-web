@@ -83,7 +83,7 @@ export class GameShellScene extends Phaser.Scene {
     this.titleText = this.add.text(this.scale.width / 2, 18, 'BOARD GAMES', { fontSize: '34px', color: '#A78BFA', fontFamily: 'Jua, sans-serif', fontStyle: 'bold' }).setOrigin(0.5, 0);
     this.statusText = this.add.text(this.scale.width / 2, 60, '', { fontSize: '16px', color: '#E2E8F0', fontFamily: 'Noto Sans KR, sans-serif', fontStyle: '600' }).setOrigin(0.5, 0);
     this.scoreText = this.add.text(this.scale.width / 2, 86, '', { fontSize: '13px', color: '#94A3B8', fontFamily: 'Noto Sans KR, sans-serif' }).setOrigin(0.5, 0);
-    this.helpText = this.add.text(this.scale.width / 2, 108, '', { fontSize: '13px', color: '#94A3B8', fontFamily: 'Noto Sans KR, sans-serif', align: 'center', wordWrap: { width: this.scale.width * 0.86 } }).setOrigin(0.5, 0);
+    this.helpText = this.add.text(this.scale.width / 2, 108, '', { fontSize: '12px', color: '#94A3B8', fontFamily: 'Noto Sans KR, sans-serif', align: 'center', wordWrap: { width: this.scale.width * 0.8 } }).setOrigin(0.5, 0);
 
     this.menuContainer = this.add.container(0, 0);
     this.gameContainer = this.add.container(0, 0);
@@ -106,16 +106,16 @@ export class GameShellScene extends Phaser.Scene {
       this.menuContainer.add(t);
     };
 
-    mkSection('게임 선택', y); y += 40;
+    mkSection('게임 선택', y); y += 48;
     const games: GameType[] = ['tictactoe', 'connect4', 'reversi'];
     this.gameBtns = games.map((g, i) => {
       const btn = this.makeButton(cx - 120 + i * 120, y, 110, 44, GAME_LABEL[g], () => { this.selectedGame = g; this.refreshMenu(); });
       this.menuContainer.add(btn);
       return btn;
     });
-    y += 64;
+    y += 72;
 
-    mkSection('모드 선택', y); y += 40;
+    mkSection('모드 선택', y); y += 48;
     const modes: Mode[] = ['1P', '2P'];
     this.modeBtns = modes.map((m, i) => {
       const label = m === '1P' ? '1인 vs AI' : '2인 로컬';
@@ -123,9 +123,9 @@ export class GameShellScene extends Phaser.Scene {
       this.menuContainer.add(btn);
       return btn;
     });
-    y += 64;
+    y += 72;
 
-    mkSection('난이도', y); y += 40;
+    mkSection('난이도', y); y += 48;
     const diffs: Array<'easy' | 'normal' | 'hard'> = ['easy', 'normal', 'hard'];
     const diffLabels = { easy: '쉬움', normal: '보통', hard: '어려움' };
     this.diffBtns = diffs.map((d, i) => {
@@ -133,11 +133,11 @@ export class GameShellScene extends Phaser.Scene {
       this.menuContainer.add(btn);
       return btn;
     });
-    y += 72;
+    y += 80;
 
     this.menuDescText = this.add.text(cx, y, '', { fontSize: '13px', color: '#94A3B8', fontFamily: 'Noto Sans KR, sans-serif', align: 'center', wordWrap: { width: this.scale.width * 0.86 } }).setOrigin(0.5, 0);
     this.menuContainer.add(this.menuDescText);
-    y += 100;
+    y += 120;
 
     // Start button
     const startBtn = this.makeButton(cx, y, 200, 56, '게임 시작', () => this.startGame(), 0xF43F5E);
@@ -273,7 +273,7 @@ export class GameShellScene extends Phaser.Scene {
     const boardH = rows * cellSize;
     const originX = (this.scale.width - boardW) / 2;
     let originY = (this.scale.height - boardH) / 2 + 40;
-    if (originY < 130) originY = 130;
+    if (originY < 160) originY = 160;
     return { rows, cols, cellSize, originX, originY };
   }
 
@@ -363,9 +363,9 @@ export class GameShellScene extends Phaser.Scene {
     const sc = this.session.scores;
     this.scoreText.setText(`P1 ${sc.p1}  :  ${sc.p2} P2   무승부 ${sc.draw}`);
     const RULES: Record<GameType, string> = {
-      tictactoe: '규칙: 3×3 보드에 자신의 말을 먼저 가로·세로·대각선으로 3개 잇기. 보드 가득 차면 무승부.',
-      connect4: '규칙: 열을 선택해 말을 떨어뜨려 가로·세로·대각선으로 먼저 4개 잇기.',
-      reversi: '규칙: 상대 말을 양방향으로 끼워 뒤집기. 둘 곳 없으면 패스. 종료 시 말이 많은 쪽 승리.',
+      tictactoe: '규칙: 3×3 보드에 먼저 3개를 일렬로 잇기.',
+      connect4: '규칙: 열을 골라 말을 떨어뜨려 먼저 4개 잇기.',
+      reversi: '규칙: 상대 말을 끼워 뒤집기. 패스/종료 시 말 많은 쪽 승리.',
     };
     this.helpText.setText(RULES[this.selectedGame]);
   }
